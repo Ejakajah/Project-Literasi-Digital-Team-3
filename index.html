@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MahasiswaHub - Jasa & Magang Mahasiswa</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- BoxIcons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- PDF-lib -->
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading" class="loading-screen">
+        <div class="loader"></div>
+        <h2>MahasiswaHub</h2>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">Mahasiswa<span>Hub</span></a>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#jasa">Jasa</a></li>
+                    <li><a href="#magang">Magang</a></li>
+                    <li><a href="#kandidat">Kandidat</a></li>
+                    <li><a href="#dokumen">Dokumen</a></li>
+                    <li><a href="#dashboard" id="navDashboard" style="display:none;">Dashboard</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="search-bar">
+                        <i class='bx bx-search'></i>
+                        <input type="text" id="globalSearchInput" placeholder="Cari jasa atau magang...">
+                    </div>
+                    <button class="btn-theme" id="themeToggle"><i class='bx bx-moon'></i></button>
+                    <button class="btn-login" onclick="openModal('loginModal')">Login</button>
+                    <button class="btn-primary" onclick="openModal('registerModal')">Daftar</button>
+                </div>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <i class='bx bx-menu'></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero section-reveal">
+        <div class="container hero-wrapper">
+            <div class="hero-content">
+                <h1 class="hero-title">Bangun Karier dan Penghasilan <span class="highlight">Sejak Kuliah</span></h1>
+                <p class="hero-subtitle">Temukan jasa mahasiswa berbakat dan lowongan magang terbaik dalam satu platform unggulan kami.</p>
+                <div class="hero-buttons">
+                    <a href="#jasa" class="btn-primary btn-lg">Cari Jasa</a>
+                    <a href="#magang" class="btn-secondary btn-lg">Cari Magang</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="500">0</h3><span>+</span>
+                        <p>Freelancer</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="200">0</h3><span>+</span>
+                        <p>Lowongan</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="1000">0</h3><span>+</span>
+                        <p>Pengguna</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-placeholder" style="border-radius: 50%; width: 350px; height: 350px; margin: 0 auto; overflow: hidden; background: linear-gradient(135deg, #FFB6C1, #8C9EFF);">
+                    <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=500&q=80" alt="Abstract 3D Shape" style="width: 100%; height: 100%; object-fit: cover; filter: drop-shadow(0 0 0 transparent);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitur Utama -->
+    <section class="features section-reveal bg-light">
+        <div class="container">
+            <div class="features-grid">
+                <a href="#jasa" class="feature-card">
+                    <div class="icon"><i class='bx bx-search-alt'></i></div>
+                    <h3>Cari Freelancer</h3>
+                    <p>Temukan mahasiswa berbakat dari berbagai jurusan untuk membantu proyek Anda.</p>
+                </a>
+                <a href="#magang" class="feature-card">
+                    <div class="icon"><i class='bx bx-briefcase-alt-2'></i></div>
+                    <h3>Temukan Magang</h3>
+                    <p>Dapatkan pengalaman kerja di perusahaan ternama dari startup hingga korporasi.</p>
+                </a>
+                <a href="#dokumen" class="feature-card">
+                    <div class="icon"><i class='bx bx-folder'></i></div>
+                    <h3>Pusat Dokumen</h3>
+                    <p>Buat CV, Surat Lamaran, Portofolio dan gabungkan menjadi satu dokumen profesional.</p>
+                </a>
+                <a href="#dashboard" class="feature-card">
+                    <div class="icon"><i class='bx bx-chat'></i></div>
+                    <h3>Chat & Kolaborasi</h3>
+                    <p>Komunikasi real-time secara langsung dengan freelancer atau penyedia kerja.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Jasa Mahasiswa -->
+    <section id="jasa" class="jasa-section section-reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>Jasa Mahasiswa <span class="highlight">Terpopuler</span></h2>
+                <p>Jelajahi berbagai layanan berkualitas yang ditawarkan oleh mahasiswa berbakat.</p>
+            </div>
+            
+            <div class="filter-container">
+                <div class="filter-group">
+                    <input type="text" id="searchJasa" placeholder="Cari nama jasa...">
+                    <select id="filterKategori">
+                        <option value="all">Semua Kategori</option>
+                        <option value="desain">Desain</option>
+                        <option value="video">Video</option>
+                        <option value="web">Web Dev</option>
+                        <option value="admin">Admin</option>
+                        <option value="tutor">Tutor</option>
+                    </select>
+                    <select id="sortJasa">
+                        <option value="new">Terbaru</option>
+                        <option value="murah">Harga Termurah</option>
+                        <option value="rating">Rating Tertinggi</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="jasa-grid" id="jasaGrid">
+                <!-- Cards will be generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Portal Lowongan Magang -->
+    <section id="magang" class="magang-section section-reveal bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Lowongan Magang <span class="highlight">Terbaru</span></h2>
+                <p>Kesempatan emas untuk memulai langkah awal karier profesional Anda.</p>
+            </div>
+
+            <div class="filter-container">
+                <div class="filter-group">
+                    <input type="text" id="searchMagang" placeholder="Cari posisi magang...">
+                    <select id="filterTipe">
+                        <option value="all">Semua Tipe Kerja</option>
+                        <option value="WFH">WFH</option>
+                        <option value="Hybrid">Hybrid</option>
+                        <option value="Onsite">Onsite</option>
+                    </select>
+                    <select id="filterProvinsi">
+                        <option value="all">Semua Provinsi</option>
+                        <!-- Injected via JS -->
+                    </select>
+                    <select id="sortMagang">
+                        <option value="deadline">Deadline Terdekat</option>
+                        <option value="gaji">Uang Saku Tertinggi</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="magang-grid" id="magangGrid">
+                <!-- Example Card with Company Logo -->
+                <div class="action-card">
+                    <div class="card-header">
+                        <img src="https://ui-avatars.com/api/?name=T&background=FFB6C1&color=fff&rounded=true" alt="Tech Corp Logo" class="card-avatar" style="border-radius:50%; width:50px; height:50px;">
+                        <div class="card-title-group">
+                            <h4>UI/UX Designer Intern</h4>
+                            <p>Tech Corp Nusantara</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="badge-group">
+                            <span class="badge">WFH</span>
+                            <span class="badge">3 Bulan</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Membantu riset dan desain antarmuka aplikasi mobile.</p>
+                        <p class="card-price">Rp 2.000.000 / bln</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-primary w-100" onclick="openModal('modalApply')">Lamar Sekarang</button>
+                    </div>
+                </div>
+                
+                <!-- Example Card with Company Logo -->
+                <div class="action-card">
+                    <div class="card-header">
+                        <img src="https://ui-avatars.com/api/?name=S&background=8C9EFF&color=fff&rounded=true" alt="Startup Logo" class="card-avatar" style="border-radius:50%; width:50px; height:50px;">
+                        <div class="card-title-group">
+                            <h4>Frontend Dev Intern</h4>
+                            <p>Startup Maju Bersama</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="badge-group">
+                            <span class="badge">Hybrid</span>
+                            <span class="badge">6 Bulan</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Membangun komponen React dan integrasi API.</p>
+                        <p class="card-price">Rp 3.500.000 / bln</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-primary w-100" onclick="openModal('modalApply')">Lamar Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portal Feed / Kandidat (Untuk Perekrut) -->
+    <section id="kandidat" class="kandidat-section section-reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>Talenta <span class="highlight">Pelamar</span></h2>
+                <p>Jelajahi perkenalan diri dan CV dari mahasiswa-mahasiswa berbakat.</p>
+            </div>
+            <div class="kandidat-grid" id="kandidatGrid">
+                <!-- Cards will be generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pusat Dokumen Karier -->
+    <section id="dokumen" class="dokumen-section section-reveal bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pusat <span class="highlight">Dokumen Karier</span></h2>
+                <p>Buat dokumen profesional dan gabungkan menjadi satu file lamaran lengkap secara instan.</p>
+            </div>
+            <div class="document-center card" style="max-width: 900px; margin: 0 auto;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <button onclick="openModal('modalCvBuilder')" class="btn-secondary" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 10px; height: 100%;">
+                        <i class='bx bx-id-card' style="font-size: 3rem; margin-bottom: 15px; color: var(--primary-color);"></i>
+                        <span style="font-size: 1.1rem; font-weight: bold;">Buat CV Formal</span>
+                    </button>
+                    <button onclick="openModal('modalCoverLetter')" class="btn-secondary" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 10px; height: 100%;">
+                        <i class='bx bx-envelope' style="font-size: 3rem; margin-bottom: 15px; color: var(--primary-color);"></i>
+                        <span style="font-size: 1.1rem; font-weight: bold;">Surat Lamaran</span>
+                    </button>
+                    <button onclick="openModal('modalPortfolio')" class="btn-secondary" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 10px; height: 100%;">
+                        <i class='bx bx-briefcase' style="font-size: 3rem; margin-bottom: 15px; color: var(--primary-color);"></i>
+                        <span style="font-size: 1.1rem; font-weight: bold;">Portofolio Proyek</span>
+                    </button>
+                    <button onclick="openModal('modalMerger')" class="btn-primary" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 10px; height: 100%;">
+                        <i class='bx bx-layer-plus' style="font-size: 3rem; margin-bottom: 15px;"></i>
+                        <span style="font-size: 1.1rem; font-weight: bold;">Gabung Dokumen (PDF)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard User (Simulasi) -->
+    <section id="dashboard" class="dashboard-section section-reveal" style="display:none;">
+        <div class="container" id="dashboardContainer">
+            <!-- Akan diisi oleh JS sesuai dengan Role User (Pelamar / Perekrut) -->
+        </div>
+    </section>
+
+    <!-- Statistik Section -->
+    <section class="statistik-section section-reveal bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Statistik <span class="highlight">MahasiswaHub</span></h2>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <canvas id="userChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <canvas id="kategoriChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <canvas id="lowonganChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artikel Karier -->
+    <section class="artikel-section section-reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>Artikel & <span class="highlight">Tips Karier</span></h2>
+                <p>Panduan sukses dunia kampus dan persiapan kerja.</p>
+            </div>
+            <div class="artikel-grid" id="artikelGrid">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Review & Komentar -->
+    <section id="testimoni" class="testimoni-section section-reveal bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ulasan & <span class="highlight">Komentar</span></h2>
+                <p>Bagikan pengalaman Anda menggunakan platform MahasiswaHub.</p>
+            </div>
+            
+            <div class="comment-form-container card" style="max-width: 600px; margin: 0 auto 30px;">
+                <h4>Tulis Komentar</h4>
+                <form id="commentForm" onsubmit="event.preventDefault(); alert('Komentar berhasil diposting!');" style="margin-top: 15px;">
+                    <div class="form-group">
+                        <input type="text" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="3" placeholder="Komentar Anda..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Kirim Komentar</button>
+                </form>
+            </div>
+
+            <div class="testimoni-scroll" id="testimoniContainer">
+                <div class="testimoni-card">
+                    <div class="rating"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i></div>
+                    <p>"Platform yang sangat membantu! Saya mendapatkan klien pertama saya di sini."</p>
+                    <div class="mt-2" style="display:flex; align-items:center; gap:10px;">
+                        <img src="https://ui-avatars.com/api/?name=A&background=random" style="border-radius:50%; width:40px;">
+                        <strong>Andi M.</strong>
+                    </div>
+                </div>
+                <div class="testimoni-card">
+                    <div class="rating"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bx-star'></i></div>
+                    <p>"UI-nya lucu banget ala NewJeans! Gampang dipakai dan banyak lowongan magang bagus."</p>
+                    <div class="mt-2" style="display:flex; align-items:center; gap:10px;">
+                        <img src="https://ui-avatars.com/api/?name=R&background=random" style="border-radius:50%; width:40px;">
+                        <strong>Rina S.</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section section-reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tanya Jawab <span class="highlight">(FAQ)</span></h2>
+            </div>
+            <div class="faq-container">
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">Apakah pendaftaran di MahasiswaHub gratis? <i class='bx bx-chevron-down'></i></div>
+                        <div class="accordion-body">Ya, pendaftaran sepenuhnya gratis untuk semua mahasiswa dan perusahaan pencari pekerja/magang.</div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">Bagaimana sistem pembayaran jasa? <i class='bx bx-chevron-down'></i></div>
+                        <div class="accordion-body">Pembayaran menggunakan sistem escrow (rekening bersama) untuk menjamin keamanan kedua belah pihak. Uang akan diteruskan ke mahasiswa setelah jasa selesai diselesaikan.</div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">Apakah lowongan magang tervalidasi? <i class='bx bx-chevron-down'></i></div>
+                        <div class="accordion-body">Tentu. Tim kami menyeleksi dan memvalidasi setiap perusahaan yang memposting lowongan magang di platform kami.</div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">Bagaimana cara menarik saldo penghasilan? <i class='bx bx-chevron-down'></i></div>
+                        <div class="accordion-body">Anda dapat menarik saldo ke rekening bank lokal atau e-wallet kapan saja dengan minimal penarikan Rp 50.000.</div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">Apakah platform ini untuk semua jurusan? <i class='bx bx-chevron-down'></i></div>
+                        <div class="accordion-body">Ya! Kami merangkul mahasiswa dari semua fakultas dan program studi untuk menawarkan keahlian masing-masing.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak & Map -->
+    <section id="kontak" class="kontak-section section-reveal bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hubungi <span class="highlight">Kami</span></h2>
+            </div>
+            <div class="kontak-wrapper">
+                <div class="kontak-form card">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" placeholder="Tulis pesan Anda disini..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-100">Kirim Pesan</button>
+                    </form>
+                </div>
+                <div class="kontak-map card p-0">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.24036665789!2d106.75936859365287!3d-6.229740156102143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x100c5e82dd4b820!2sJakarta!5e0!3m2!1sen!2sid!4v1700650000000!5m2!1sen!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>Mahasiswa<span>Hub</span></h2>
+                    <p>Platform digital menjembatani talenta mahasiswa dengan dunia profesional. Bangun kariermu sejak di bangku kuliah.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#jasa">Marketplace Jasa</a></li>
+                        <li><a href="#magang">Portal Magang</a></li>
+                        <li><a href="#testimoni">Testimoni</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Hubungi Kami</h4>
+                    <p><i class='bx bx-envelope'></i> support@mahasiswahub.id</p>
+                    <p><i class='bx bx-phone'></i> +62 812 3456 7890</p>
+                    <div class="social-icons">
+                        <a href="#"><i class='bx bxl-instagram'></i></a>
+                        <a href="#"><i class='bx bxl-linkedin'></i></a>
+                        <a href="#"><i class='bx bxl-twitter'></i></a>
+                        <a href="#"><i class='bx bxl-facebook'></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MahasiswaHub. Developed for the future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top"><i class='bx bx-up-arrow-alt'></i></button>
+
+    <!-- MODALS -->
+    <!-- Modal Detail Jasa -->
+    <div class="modal" id="modalJasa">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modalJasa')">&times;</span>
+            <div class="modal-body" id="modalJasaBody">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Booking Jasa -->
+    <div class="modal" id="modalBooking">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modalBooking')">&times;</span>
+            <div class="modal-header">
+                <h3>Pesan Jasa</h3>
+            </div>
+            <form id="formBooking" onsubmit="submitForm(event, 'Pesanan Jasa berhasil dikirim!', 'modalBooking')">
+                <div class="form-group">
+                    <label>Nama Anda</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Jasa Terpilih</label>
+                    <input type="text" id="bookingJasaName" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Deadline yang Diinginkan</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Catatan/Briefing</label>
+                    <textarea rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-100">Kirim Pesanan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detail Magang -->
+    <div class="modal" id="modalMagang">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modalMagang')">&times;</span>
+            <div class="modal-body" id="modalMagangBody">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Apply Magang -->
+    <div class="modal" id="modalApply">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modalApply')">&times;</span>
+            <div class="modal-header">
+                <h3>Lamar Posisi Magang</h3>
+            </div>
+            <form id="formApply" onsubmit="submitForm(event, 'Lamaran Magang berhasil dikirim!', 'modalApply')">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Universitas</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Upload CV (PDF dummy)</label>
+                    <input type="file" required accept=".pdf">
+                </div>
+                <div class="form-group">
+                    <label>Pesan Singkat (Cover Letter)</label>
+                    <textarea rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-100">Kirim Lamaran</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Login Dummy -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content modal-sm">
+            <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+            <div class="modal-header">
+                <h3>Login</h3>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Masuk Sebagai</label>
+                    <select id="loginRole" required>
+                        <option value="pelamar">Pelamar (Mahasiswa)</option>
+                        <option value="perekrut">Perekrut (Perusahaan)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email (bebas)" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password (bebas)" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Login</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Daftar Dummy -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content modal-sm">
+            <span class="close-modal" onclick="closeModal('registerModal')">&times;</span>
+            <div class="modal-header">
+                <h3>Daftar Akun Baru</h3>
+            </div>
+            <form onsubmit="submitForm(event, 'Pendaftaran Berhasil! Silakan Login.', 'registerModal')">
+                <div class="form-group">
+                    <label>Mendaftar Sebagai</label>
+                    <select required>
+                        <option value="pelamar">Pelamar (Mahasiswa)</option>
+                        <option value="perekrut">Perekrut (Perusahaan)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Nama Lengkap / Perusahaan" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary w-100">Daftar Sekarang</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Profil Pelamar -->
+    <div class="modal" id="modalProfilePelamar">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close-modal" onclick="closeModal('modalProfilePelamar')">&times;</span>
+            <div class="modal-body" id="profilePelamarBody">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Buat Lowongan (Perekrut) -->
+    <div class="modal" id="modalJobPosting">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-modal" onclick="closeModal('modalJobPosting')">&times;</span>
+            <div class="modal-header">
+                <h3>Buat Lowongan Magang Baru</h3>
+            </div>
+            <form id="formJobPosting" onsubmit="submitJobPosting(event)">
+                <div class="form-group">
+                    <label>Posisi Pekerjaan</label>
+                    <input type="text" id="jpPosisi" required>
+                </div>
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Tipe Kerja</label>
+                        <select id="jpTipe" required>
+                            <option value="WFH">WFH</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="Onsite">Onsite</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Provinsi</label>
+                        <select id="jpProvinsi" required>
+                            <!-- Injected via JS -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Gaji / Uang Saku (Rp)</label>
+                        <input type="number" id="jpGaji" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Deadline Lamaran</label>
+                        <input type="date" id="jpDeadline" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi Kerja</label>
+                    <textarea id="jpDesc" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Persyaratan Khusus</label>
+                    <textarea id="jpSyarat" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-100">Posting Lowongan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CV Builder Form Modal -->
+    <div class="modal" id="modalCvBuilder">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close-modal" onclick="closeModal('modalCvBuilder')">&times;</span>
+            <div class="modal-header">
+                <h3>Form Pembuat CV Formal</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Lengkapi data di bawah ini untuk menghasilkan CV formal Anda.</p>
+            </div>
+            <form id="cvBuilderForm" onsubmit="generateFormalCV(event)">
+                <div class="form-group">
+                    <label style="font-weight: bold; color: var(--primary-color);">Pilih Template CV</label>
+                    <select id="cvTemplateSelect" required>
+                        <option value="template-modern">Modern Minimalis (Satu Kolom Bersih)</option>
+                        <option value="template-elegant">Elegant Corporate (Dua Kolom Gelap)</option>
+                        <option value="template-classic">Classic Professional (Dua Kolom Terang)</option>
+                    </select>
+                </div>
+                <h4 style="margin: 1.5rem 0 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">1. Data Diri & Kontak</h4>
+                <div class="form-group">
+                    <label>Foto Profil (Rasio 3:4 atau 1:1 disarankan)</label>
+                    <input type="file" id="cvInputPhoto" accept="image/*" required>
+                </div>
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="cvInputName" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Profesi / Gelar (Misal: Web Developer)</label>
+                        <input type="text" id="cvInputTitle" required>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Nomor Telepon / WhatsApp</label>
+                        <input type="tel" id="cvInputPhone" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Alamat Email</label>
+                        <input type="email" id="cvInputEmail" required>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Alamat Domisili</label>
+                        <input type="text" id="cvInputAddress" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>LinkedIn / Portofolio / Website</label>
+                        <input type="text" id="cvInputLink">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi Diri (Tentang Saya)</label>
+                    <textarea id="cvInputAbout" rows="4" placeholder="Tuliskan ringkasan profil, pengalaman, dan tujuan karier Anda..." required></textarea>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">2. Pendidikan Terakhir</h4>
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Nama Institusi (Kampus/Sekolah)</label>
+                        <input type="text" id="cvInputEduSchool" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Jurusan / Program Studi</label>
+                        <input type="text" id="cvInputEduMajor" required>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Tahun Mulai</label>
+                        <input type="text" id="cvInputEduStart" placeholder="Contoh: 2020" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Tahun Selesai (atau Sekarang)</label>
+                        <input type="text" id="cvInputEduEnd" placeholder="Contoh: Sekarang" required>
+                    </div>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">3. Pengalaman Kerja / Organisasi</h4>
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Nama Perusahaan / Organisasi</label>
+                        <input type="text" id="cvInputExpCompany" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Posisi / Jabatan</label>
+                        <input type="text" id="cvInputExpTitle" required>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Periode Mulai</label>
+                        <input type="text" id="cvInputExpStart" placeholder="Bulan Tahun" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Periode Selesai</label>
+                        <input type="text" id="cvInputExpEnd" placeholder="Bulan Tahun" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi Tugas & Pencapaian</label>
+                    <textarea id="cvInputExpDesc" rows="4" placeholder="Jelaskan apa saja yang Anda kerjakan dan capai pada posisi ini..." required></textarea>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">4. Keahlian & Keterampilan</h4>
+                <div class="form-group">
+                    <label>Daftar Keahlian (Pisahkan dengan koma)</label>
+                    <textarea id="cvInputSkills" rows="2" placeholder="HTML, CSS, JavaScript, Kepemimpinan, dsb..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary w-100" style="margin-top: 20px;">Generate CV</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CV Preview Modal -->
+    <div class="modal" id="cvModal">
+        <div class="modal-content" style="max-width: 900px; background-color: #f4f4f4; border-radius: 8px;">
+            <span class="close-modal no-print" onclick="closeModal('cvModal')">&times;</span>
+            <div class="modal-header no-print" style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Preview CV</h3>
+                <button class="btn-primary" onclick="printCV()"><i class='bx bx-printer'></i> Cetak / Download PDF</button>
+            </div>
+            
+            <!-- Formal CV Layout (A4 Proportion) -->
+            <div class="cv-document" id="cvDocument">
+                <!-- Sidebar / Left Column -->
+                <div class="cv-sidebar">
+                    <div class="cv-photo-container">
+                        <img id="cvRenderPhoto" src="" alt="Foto Profil">
+                    </div>
+                    
+                    <div class="cv-contact-section">
+                        <h4 class="cv-section-title">Kontak</h4>
+                        <ul class="cv-contact-list">
+                            <li><i class='bx bxs-phone'></i> <span id="cvRenderPhone"></span></li>
+                            <li><i class='bx bxs-envelope'></i> <span id="cvRenderEmail"></span></li>
+                            <li><i class='bx bxs-map'></i> <span id="cvRenderAddress"></span></li>
+                            <li><i class='bx bxl-linkedin-square'></i> <span id="cvRenderLink"></span></li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-skills-section">
+                        <h4 class="cv-section-title">Keahlian</h4>
+                        <ul class="cv-skills-list" id="cvRenderSkills">
+                            <!-- Injected by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Content / Right Column -->
+                <div class="cv-main">
+                    <div class="cv-header">
+                        <h1 id="cvRenderName" class="cv-name">Nama Lengkap</h1>
+                        <h2 id="cvRenderTitle" class="cv-title">Profesi / Jabatan</h2>
+                    </div>
+
+                    <div class="cv-about-section cv-block">
+                        <h3 class="cv-main-title">Tentang Saya</h3>
+                        <p id="cvRenderAbout" class="cv-desc"></p>
+                    </div>
+
+                    <div class="cv-experience-section cv-block">
+                        <h3 class="cv-main-title">Pengalaman</h3>
+                        <div class="cv-item">
+                            <div class="cv-item-header">
+                                <h4 id="cvRenderExpTitle">Posisi</h4>
+                                <span class="cv-date" id="cvRenderExpDate">Mulai - Selesai</span>
+                            </div>
+                            <div class="cv-company" id="cvRenderExpCompany">Nama Perusahaan</div>
+                            <p class="cv-desc" id="cvRenderExpDesc">Deskripsi Pekerjaan</p>
+                        </div>
+                    </div>
+
+                    <div class="cv-education-section cv-block">
+                        <h3 class="cv-main-title">Pendidikan</h3>
+                        <div class="cv-item">
+                            <div class="cv-item-header">
+                                <h4 id="cvRenderEduMajor">Jurusan</h4>
+                                <span class="cv-date" id="cvRenderEduDate">Mulai - Selesai</span>
+                            </div>
+                            <div class="cv-company" id="cvRenderEduSchool">Nama Institusi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Surat Lamaran Form Modal -->
+    <div class="modal" id="modalCoverLetter">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close-modal" onclick="closeModal('modalCoverLetter')">&times;</span>
+            <div class="modal-header">
+                <h3>Buat Surat Lamaran</h3>
+            </div>
+            <form id="coverLetterForm" onsubmit="generateCoverLetter(event)">
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Nama Lengkap Anda</label>
+                        <input type="text" id="clInputName" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Kontak Anda (Telepon / Email)</label>
+                        <input type="text" id="clInputContact" required>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div style="flex: 1;">
+                        <label>Nama Perusahaan Dituju</label>
+                        <input type="text" id="clInputCompany" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Alamat Perusahaan</label>
+                        <input type="text" id="clInputCompanyAddress" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Posisi yang Dilamar</label>
+                    <input type="text" id="clInputPosition" required>
+                </div>
+                <div class="form-group">
+                    <label>Isi Surat Lamaran</label>
+                    <textarea id="clInputBody" rows="8" placeholder="Dengan hormat, ..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-100">Generate Surat Lamaran</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Surat Lamaran Preview Modal -->
+    <div class="modal" id="clPreviewModal">
+        <div class="modal-content" style="max-width: 800px; background-color: #fff;">
+            <span class="close-modal no-print" onclick="closeModal('clPreviewModal')">&times;</span>
+            <div class="modal-header no-print" style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Preview Surat Lamaran</h3>
+                <button class="btn-primary" onclick="printDocument('clDocument')"><i class='bx bx-printer'></i> Cetak / Download PDF</button>
+            </div>
+            
+            <div class="cl-document" id="clDocument">
+                <div class="cl-sender">
+                    <h2 id="clRenderName">Nama</h2>
+                    <p id="clRenderContact">Kontak</p>
+                    <p class="cl-date" id="clRenderDate"></p>
+                </div>
+                <div class="cl-recipient">
+                    <p>Yth. HRD Manager</p>
+                    <h3 id="clRenderCompany">Perusahaan</h3>
+                    <p id="clRenderCompanyAddress">Alamat Perusahaan</p>
+                </div>
+                <div class="cl-subject">
+                    <p><strong>Hal: Lamaran Pekerjaan - <span id="clRenderPosition">Posisi</span></strong></p>
+                </div>
+                <div class="cl-body" id="clRenderBody" style="white-space: pre-wrap;">
+                    Isi Surat
+                </div>
+                <div class="cl-footer">
+                    <p>Hormat saya,</p>
+                    <br><br>
+                    <p><strong id="clRenderSignName">Nama</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portofolio Form Modal -->
+    <div class="modal" id="modalPortfolio">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close-modal" onclick="closeModal('modalPortfolio')">&times;</span>
+            <div class="modal-header">
+                <h3>Buat Portofolio Profesional</h3>
+                <p class="text-muted text-small">Maksimal 3 proyek agar pas dalam satu halaman PDF.</p>
+            </div>
+            <form id="portfolioBuilderForm" onsubmit="generatePortfolio(event)">
+                <div class="form-group">
+                    <label style="font-weight: bold; color: var(--primary-color);">Pilih Template Portofolio</label>
+                    <select id="pfTemplateSelect" required>
+                        <option value="template-modern">Modern Minimalis (Grid Bersih)</option>
+                        <option value="template-elegant">Elegant (Kartu Gelap)</option>
+                        <option value="template-classic">Classic (Baris Memanjang)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nama Anda</label>
+                    <input type="text" id="pfInputName" required>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi Singkat Keahlian Portofolio</label>
+                    <textarea id="pfInputDesc" rows="2" required></textarea>
+                </div>
+                
+                <h4 style="margin-top: 15px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Proyek 1</h4>
+                <div class="form-group row">
+                    <input type="text" id="pfTitle1" placeholder="Judul Proyek" required style="flex:1">
+                    <input type="text" id="pfRole1" placeholder="Peran Anda (Misal: Lead Developer)" required style="flex:1">
+                </div>
+                <div class="form-group">
+                    <textarea id="pfDesc1" rows="2" placeholder="Deskripsi Singkat Proyek" required></textarea>
+                </div>
+                
+                <h4 style="margin-top: 15px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Proyek 2 (Opsional)</h4>
+                <div class="form-group row">
+                    <input type="text" id="pfTitle2" placeholder="Judul Proyek" style="flex:1">
+                    <input type="text" id="pfRole2" placeholder="Peran Anda" style="flex:1">
+                </div>
+                <div class="form-group">
+                    <textarea id="pfDesc2" rows="2" placeholder="Deskripsi Singkat Proyek"></textarea>
+                </div>
+
+                <h4 style="margin-top: 15px; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Proyek 3 (Opsional)</h4>
+                <div class="form-group row">
+                    <input type="text" id="pfTitle3" placeholder="Judul Proyek" style="flex:1">
+                    <input type="text" id="pfRole3" placeholder="Peran Anda" style="flex:1">
+                </div>
+                <div class="form-group">
+                    <textarea id="pfDesc3" rows="2" placeholder="Deskripsi Singkat Proyek"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary w-100 mt-4">Generate Portofolio</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Portofolio Preview Modal -->
+    <div class="modal" id="pfPreviewModal">
+        <div class="modal-content" style="max-width: 900px; background-color: #f8fafc;">
+            <span class="close-modal no-print" onclick="closeModal('pfPreviewModal')">&times;</span>
+            <div class="modal-header no-print" style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Preview Portofolio</h3>
+                <button class="btn-primary" onclick="printDocument('pfDocument')"><i class='bx bx-printer'></i> Cetak / Download PDF</button>
+            </div>
+            
+            <div class="pf-document" id="pfDocument">
+                <div class="pf-header">
+                    <h1 id="pfRenderName">Nama Lengkap</h1>
+                    <p id="pfRenderDesc">Deskripsi Keahlian</p>
+                </div>
+                <div class="pf-grid" id="pfRenderGrid">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal PDF Merger -->
+    <div class="modal" id="modalMerger">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-modal" onclick="closeModal('modalMerger')">&times;</span>
+            <div class="modal-header">
+                <h3>Gabungkan Dokumen PDF</h3>
+                <p class="text-muted text-small">Satukan CV, Surat Lamaran, Portofolio, dan sertifikat/ijazah Anda.</p>
+            </div>
+            <div class="merger-box card" style="border: 2px dashed var(--primary-color); text-align: center; padding: 40px; cursor: pointer;" onclick="document.getElementById('pdfFileInput').click()">
+                <i class='bx bxs-file-pdf' style="font-size: 4rem; color: var(--primary-color);"></i>
+                <h4 class="mt-2">Pilih File PDF Anda</h4>
+                <p class="text-muted text-small mb-4">Pilih lebih dari satu file PDF. Mereka akan digabungkan menjadi satu file utuh.</p>
+                <input type="file" id="pdfFileInput" multiple accept=".pdf" style="display: none;" onchange="handlePdfFiles(event)">
+                <button class="btn-secondary" onclick="event.stopPropagation(); document.getElementById('pdfFileInput').click()">Browse Files</button>
+            </div>
+            <ul id="pdfFileList" style="margin-top: 20px; list-style: none; padding: 0;"></ul>
+            <button id="btnMergePdf" class="btn-primary w-100 mt-4" onclick="mergePdfs()" style="display: none;">Gabungkan & Unduh</button>
+            <div id="mergeLoading" class="text-center mt-2 text-muted" style="display: none;">Memproses dokumen...</div>
+        </div>
+    </div>
+
+
+    <!-- Floating Chat Widget -->
+    <button class="chat-widget-btn" id="chatWidgetBtn" onclick="toggleChatWidget()">
+        <i class='bx bx-message-rounded-dots'></i>
+    </button>
+
+    <div class="chat-widget-window" id="chatWidgetWindow">
+        <div class="chat-widget-header">
+            <span>Live Chat</span>
+            <i class='bx bx-x' onclick="toggleChatWidget()"></i>
+        </div>
+        <div class="chat-widget-body" id="chatWidgetBody">
+            <div class="message received">Halo! Ada yang bisa kami bantu hari ini?</div>
+        </div>
+        <div class="chat-widget-input">
+            <input type="text" id="chatWidgetInput" placeholder="Ketik pesan..." onkeypress="if(event.key === 'Enter') sendWidgetMessage()">
+            <button onclick="sendWidgetMessage()"><i class='bx bx-send'></i></button>
+        </div>
+    </div>
+
+    <!-- Welcome Popup -->
+    <div class="modal" id="welcomePopup">
+        <div class="modal-content text-center">
+            <span class="close-modal" onclick="closeModal('welcomePopup')">&times;</span>
+            <h2 style="margin-bottom: 10px;">👋 Selamat Datang di MahasiswaHub!</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Temukan freelancer berbakat atau lowongan magang terbaik untuk masa depanmu. Mulai eksplorasi sekarang!</p>
+            <button class="btn-primary" onclick="closeModal('welcomePopup')">Mulai Sekarang</button>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
